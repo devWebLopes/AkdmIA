@@ -70,25 +70,69 @@ const STORAGE_KEYS = {
   treinos: "@treino:treinos",
   sessoes: "@treino:sessoes",
   sessaoAtiva: "@treino:sessaoAtiva",
+  dataVersion: "@treino:dataVersion",
 };
+
+const DATA_VERSION = "2";
 
 function genId(): string {
   return Date.now().toString() + Math.random().toString(36).substr(2, 9);
 }
 
 const EXERCICIOS_DEFAULT: Exercicio[] = [
-  { id: genId(), nome: "Supino Reto", grupoMuscular: "Peito", series: 4, repeticoes: "10", carga: "60kg" },
-  { id: genId(), nome: "Supino Inclinado", grupoMuscular: "Peito", series: 3, repeticoes: "10", carga: "50kg" },
-  { id: genId(), nome: "Crucifixo", grupoMuscular: "Peito", series: 3, repeticoes: "12", carga: "20kg" },
-  { id: genId(), nome: "Remada Curvada", grupoMuscular: "Costas", series: 4, repeticoes: "10", carga: "60kg" },
-  { id: genId(), nome: "Puxada Frontal", grupoMuscular: "Costas", series: 4, repeticoes: "10", carga: "SC" },
-  { id: genId(), nome: "Agachamento Livre", grupoMuscular: "Pernas", series: 4, repeticoes: "10", carga: "80kg" },
-  { id: genId(), nome: "Leg Press", grupoMuscular: "Pernas", series: 4, repeticoes: "12", carga: "120kg" },
-  { id: genId(), nome: "Rosca Direta", grupoMuscular: "Bíceps", series: 3, repeticoes: "12", carga: "30kg" },
-  { id: genId(), nome: "Tríceps Pulley", grupoMuscular: "Tríceps", series: 3, repeticoes: "12", carga: "25kg" },
-  { id: genId(), nome: "Desenvolvimento", grupoMuscular: "Ombros", series: 4, repeticoes: "10", carga: "40kg" },
-  { id: genId(), nome: "Prancha Frontal", grupoMuscular: "Abdômen", series: 4, repeticoes: "40\"", carga: "SC" },
-  { id: genId(), nome: "Oblíquo Bici", grupoMuscular: "Abdômen", series: 4, repeticoes: "30", carga: "SC" },
+  { id: "ex-prancha-frontal",       nome: "Prancha Frontal",       grupoMuscular: "Abdômen",  series: 4, repeticoes: '40"',    carga: "SC"    },
+  { id: "ex-obliquo-bici",          nome: "Oblíquo Bici",          grupoMuscular: "Abdômen",  series: 4, repeticoes: "30",     carga: "SC"    },
+  { id: "ex-supino-reto",           nome: "Supino Reto",           grupoMuscular: "Peito",    series: 4, repeticoes: "10",     carga: "SC"    },
+  { id: "ex-supino-inclinado",      nome: "Supino Inclinado",      grupoMuscular: "Peito",    series: 4, repeticoes: "10",     carga: "10/10" },
+  { id: "ex-triceps-corda",         nome: "Tríceps Corda",         grupoMuscular: "Tríceps",  series: 4, repeticoes: "10",     carga: "20"    },
+  { id: "ex-triceps-fran",          nome: "Tríceps Fran",          grupoMuscular: "Tríceps",  series: 4, repeticoes: "10",     carga: "SC"    },
+  { id: "ex-agachamento-hack",      nome: "Agachamento Hack",      grupoMuscular: "Pernas",   series: 4, repeticoes: "10",     carga: "15/15" },
+  { id: "ex-leg-press",             nome: "Leg Press",             grupoMuscular: "Pernas",   series: 4, repeticoes: "10",     carga: "35"    },
+  { id: "ex-cadeira-extensora",     nome: "Cadeira Extensora",     grupoMuscular: "Pernas",   series: 4, repeticoes: "10",     carga: "SC"    },
+  { id: "ex-extensao-lombar",       nome: "Extensão Lombar",       grupoMuscular: "Costas",   series: 4, repeticoes: "15",     carga: "SC"    },
+  { id: "ex-abdominal-infra",       nome: "Abdominal Infra",       grupoMuscular: "Abdômen",  series: 4, repeticoes: "15",     carga: "SC"    },
+  { id: "ex-remada-sentada",        nome: "Remada Sentada",        grupoMuscular: "Costas",   series: 4, repeticoes: "10",     carga: "SC"    },
+  { id: "ex-puxada-aberta",         nome: "Puxada Aberta",         grupoMuscular: "Costas",   series: 4, repeticoes: '20"+10', carga: "42,5"  },
+  { id: "ex-serrote",               nome: "Serrote",               grupoMuscular: "Costas",   series: 4, repeticoes: "10/10", carga: "16"    },
+  { id: "ex-rosca-concentrada",     nome: "Rosca Concentrada",     grupoMuscular: "Bíceps",   series: 4, repeticoes: "10/10", carga: "8"     },
+  { id: "ex-desenv-banco",          nome: "Desenvolvimento Banco",  grupoMuscular: "Ombros",   series: 4, repeticoes: "10",     carga: "8/8"   },
+  { id: "ex-agachamento-sumo",      nome: "Agachamento Sumô",      grupoMuscular: "Pernas",   series: 4, repeticoes: "10",     carga: "18"    },
+  { id: "ex-afundo-bulgaro",        nome: "Afundo Búlgaro",        grupoMuscular: "Pernas",   series: 4, repeticoes: "10/10", carga: "10/10" },
+];
+
+const TREINOS_DEFAULT: Treino[] = [
+  {
+    id: "treino-a",
+    nome: "Treino A",
+    divisao: "A",
+    exercicios: [
+      { exercicioId: "ex-prancha-frontal",   series: 4, repeticoes: '40"',    carga: "SC"    },
+      { exercicioId: "ex-obliquo-bici",      series: 4, repeticoes: "30",     carga: "SC"    },
+      { exercicioId: "ex-supino-reto",       series: 4, repeticoes: "10",     carga: "SC"    },
+      { exercicioId: "ex-supino-inclinado",  series: 4, repeticoes: "10",     carga: "10/10" },
+      { exercicioId: "ex-triceps-corda",     series: 4, repeticoes: "10",     carga: "20"    },
+      { exercicioId: "ex-triceps-fran",      series: 4, repeticoes: "10",     carga: "SC"    },
+      { exercicioId: "ex-agachamento-hack",  series: 4, repeticoes: "10",     carga: "15/15" },
+      { exercicioId: "ex-leg-press",         series: 4, repeticoes: "10",     carga: "35"    },
+      { exercicioId: "ex-cadeira-extensora", series: 4, repeticoes: "10",     carga: "SC"    },
+    ],
+  },
+  {
+    id: "treino-b",
+    nome: "Treino B",
+    divisao: "B",
+    exercicios: [
+      { exercicioId: "ex-extensao-lombar",   series: 4, repeticoes: "15",     carga: "SC"    },
+      { exercicioId: "ex-abdominal-infra",   series: 4, repeticoes: "15",     carga: "SC"    },
+      { exercicioId: "ex-remada-sentada",    series: 4, repeticoes: "10",     carga: "SC"    },
+      { exercicioId: "ex-puxada-aberta",     series: 4, repeticoes: '20"+10', carga: "42,5"  },
+      { exercicioId: "ex-serrote",           series: 4, repeticoes: "10/10", carga: "16"    },
+      { exercicioId: "ex-rosca-concentrada", series: 4, repeticoes: "10/10", carga: "8"     },
+      { exercicioId: "ex-desenv-banco",      series: 4, repeticoes: "10",     carga: "8/8"   },
+      { exercicioId: "ex-agachamento-sumo",  series: 4, repeticoes: "10",     carga: "18"    },
+      { exercicioId: "ex-afundo-bulgaro",    series: 4, repeticoes: "10/10", carga: "10/10" },
+    ],
+  },
 ];
 
 export function WorkoutProvider({ children }: { children: React.ReactNode }) {
@@ -101,25 +145,38 @@ export function WorkoutProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     (async () => {
       try {
-        const [exStr, trStr, seStr, saStr] = await Promise.all([
+        const [exStr, trStr, seStr, saStr, versionStr] = await Promise.all([
           AsyncStorage.getItem(STORAGE_KEYS.exercicios),
           AsyncStorage.getItem(STORAGE_KEYS.treinos),
           AsyncStorage.getItem(STORAGE_KEYS.sessoes),
           AsyncStorage.getItem(STORAGE_KEYS.sessaoAtiva),
+          AsyncStorage.getItem(STORAGE_KEYS.dataVersion),
         ]);
-        const loadedEx: Exercicio[] = exStr ? JSON.parse(exStr) : EXERCICIOS_DEFAULT;
-        const loadedTr: Treino[] = trStr ? JSON.parse(trStr) : [];
+
+        const needsMigration = versionStr !== DATA_VERSION;
+
+        const loadedEx: Exercicio[] = (!exStr || needsMigration) ? EXERCICIOS_DEFAULT : JSON.parse(exStr);
+        const loadedTr: Treino[] = (!trStr || needsMigration) ? TREINOS_DEFAULT : JSON.parse(trStr);
         const loadedSe: Sessao[] = seStr ? JSON.parse(seStr) : [];
         const loadedSa: Sessao | null = saStr ? JSON.parse(saStr) : null;
+
         setExercicios(loadedEx);
         setTreinos(loadedTr);
         setSessoes(loadedSe);
         setSessaoAtiva(loadedSa);
-        if (!exStr) {
+
+        if (!exStr || needsMigration) {
           await AsyncStorage.setItem(STORAGE_KEYS.exercicios, JSON.stringify(EXERCICIOS_DEFAULT));
+        }
+        if (!trStr || needsMigration) {
+          await AsyncStorage.setItem(STORAGE_KEYS.treinos, JSON.stringify(TREINOS_DEFAULT));
+        }
+        if (needsMigration) {
+          await AsyncStorage.setItem(STORAGE_KEYS.dataVersion, DATA_VERSION);
         }
       } catch (e) {
         setExercicios(EXERCICIOS_DEFAULT);
+        setTreinos(TREINOS_DEFAULT);
       } finally {
         setIsLoaded(true);
       }
