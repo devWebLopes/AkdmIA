@@ -1,6 +1,6 @@
-# [Project name]
+# Treino Diário
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+App Android de controle de treino de musculação. Permite cadastrar treinos e exercícios, registrar séries durante a sessão, usar timer de descanso e visualizar histórico no calendário.
 
 ## Run & Operate
 
@@ -19,18 +19,32 @@ _Replace the heading above with the project's name, and this line with one sente
 - Validation: Zod (`zod/v4`), `drizzle-zod`
 - API codegen: Orval (from OpenAPI spec)
 - Build: esbuild (CJS bundle)
+- Mobile: Expo (React Native), expo-router, AsyncStorage
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- Expo app: `artifacts/treino-app/`
+- App state/persistence: `artifacts/treino-app/context/WorkoutContext.tsx`
+- Screens: `artifacts/treino-app/app/(tabs)/` + `app/treino/` + `app/exercicio/`
+- Colors/theme: `artifacts/treino-app/constants/colors.ts`
+- Components: `artifacts/treino-app/components/`
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- AsyncStorage only — no backend DB needed for personal use MVP
+- Dark theme (navy `#0A0E1A`) for the fitness aesthetic
+- WorkoutContext holds all state: exercicios, treinos, sessoes, sessaoAtiva
+- Series tracking via `sessaoAtiva.seriesFeitas[exercicioId]: boolean[]`
+- Exercicios library is seeded with 12 default exercises on first launch
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Cadastro de exercícios (biblioteca) e treinos (com divisões A/B/C/D)
+- Sessão ativa com checklist de séries por exercício (marca automaticamente como completo)
+- Timer de descanso configurável (30s / 60s / 90s / 120s) com modal
+- Finalização de treino com duração calculada
+- Calendário mostrando dias treinados com histórico por mês
+- Perfil com estatísticas (total de treinos, sequência, média de duração)
 
 ## User preferences
 
@@ -38,7 +52,9 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Data persistence via AsyncStorage — keys prefixed with `@treino:`
+- Exercícios padrão são carregados na primeira execução se não houver dados salvos
+- ID generation: `Date.now().toString() + Math.random().toString(36).substr(2, 9)` (sem uuid)
 
 ## Pointers
 

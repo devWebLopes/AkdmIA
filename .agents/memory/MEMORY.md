@@ -1,0 +1,1 @@
+- [Treino Diário App](treino-diario.md) — Expo fitness app, AsyncStorage only, dark navy theme, WorkoutContext for all state.

@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "AbFpxsiEdzxdCfmc3JZJy"
+uri = "file://artifacts/treino-app/assets/images/icon.png"
+type = "image"
+title = "gym workout app icon"
