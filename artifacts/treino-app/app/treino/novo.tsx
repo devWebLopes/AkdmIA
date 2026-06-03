@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   Alert,
   FlatList,
@@ -22,7 +22,7 @@ export default function NovoTreinoScreen() {
   const { editId } = useLocalSearchParams<{ editId?: string }>();
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const { treinos, exercicios, addTreino, updateTreino } = useWorkout();
+  const { treinos, exercicios, addTreino, updateTreino, deleteTreino } = useWorkout();
 
   const treinoExistente = editId ? treinos.find((t) => t.id === editId) : null;
 
@@ -78,6 +78,22 @@ export default function NovoTreinoScreen() {
     );
   };
 
+  const handleExcluir = () => {
+    if (!treinoExistente) return;
+    Alert.alert("Excluir Treino", `Tem certeza que deseja excluir "${treinoExistente.nome}"?`, [
+      { text: "Cancelar", style: "cancel" },
+      {
+        text: "Excluir",
+        style: "destructive",
+        onPress: () => {
+          deleteTreino(treinoExistente.id);
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+          router.back();
+        },
+      },
+    ]);
+  };
+
   const handleSalvar = () => {
     if (!nome.trim()) {
       Alert.alert("Atenção", "Informe um nome para o treino.");
@@ -122,9 +138,16 @@ export default function NovoTreinoScreen() {
         <Text style={st.headerTitle}>
           {treinoExistente ? "Editar Treino" : "Novo Treino"}
         </Text>
-        <TouchableOpacity onPress={handleSalvar} style={st.salvarBtn}>
-          <Text style={st.salvarText}>Salvar</Text>
-        </TouchableOpacity>
+        <View style={st.headerRight}>
+          {treinoExistente && (
+            <TouchableOpacity onPress={handleExcluir} style={st.headerIconBtn}>
+              <Ionicons name="trash-outline" size={20} color={colors.destructive} />
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity onPress={handleSalvar} style={st.salvarBtn}>
+            <Text style={st.salvarText}>Salvar</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       <ScrollView
@@ -347,6 +370,19 @@ const styles = (colors: ReturnType<typeof useColors>, insets: { top: number; bot
       height: 40,
       borderRadius: 20,
       backgroundColor: colors.muted,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    headerRight: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+    },
+    headerIconBtn: {
+      width: 36,
+      height: 36,
+      borderRadius: 18,
+      backgroundColor: colors.destructive + "18",
       alignItems: "center",
       justifyContent: "center",
     },

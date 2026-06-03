@@ -112,7 +112,7 @@ export default function TreinosScreen() {
               <View style={st.treinoActions}>
                 <TouchableOpacity
                   style={st.actionBtn}
-                  onPress={() => router.push({ pathname: "/treino/novo", params: { editId: t.id } })}
+                  onPress={() => router.push(`/treino/novo?editId=${t.id}` as any)}
                 >
                   <Ionicons name="pencil-outline" size={16} color={colors.mutedForeground} />
                 </TouchableOpacity>
@@ -149,7 +149,7 @@ export default function TreinosScreen() {
             <TouchableOpacity
               style={st.exCard}
               onPress={() =>
-                router.push({ pathname: "/exercicio/novo", params: { editId: ex.id } })
+                router.push(`/exercicio/novo?editId=${ex.id}` as any)
               }
             >
               <View style={st.exGrupoBadge}>
