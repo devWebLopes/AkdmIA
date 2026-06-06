@@ -3,11 +3,52 @@ import { isLiquidGlassAvailable } from "expo-glass-effect";
 import { Tabs } from "expo-router";
 import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
 import { SymbolView } from "expo-symbols";
-import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { Platform, StyleSheet, View, useColorScheme } from "react-native";
 
+import {
+  CalendarIcon,
+  CalendarIconFilled,
+  DumbbellIcon,
+  HomeIcon,
+  HomeIconFilled,
+  ProfileIcon,
+  ProfileIconFilled,
+  WeightPlateIcon,
+} from "@/components/icons/TabIcons";
 import { useColors } from "@/hooks/useColors";
+
+function TabIcon({
+  focused,
+  children,
+  activeColor,
+}: {
+  focused: boolean;
+  children: React.ReactNode;
+  activeColor: string;
+}) {
+  return (
+    <View
+      style={[
+        iconStyles.wrapper,
+        focused && { backgroundColor: activeColor + "22" },
+      ]}
+    >
+      {children}
+    </View>
+  );
+}
+
+const iconStyles = StyleSheet.create({
+  wrapper: {
+    width: 46,
+    height: 32,
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: -2,
+  },
+});
 
 function NativeTabLayout() {
   return (
@@ -51,12 +92,13 @@ function ClassicTabLayout() {
           borderTopWidth: 1,
           borderTopColor: colors.border,
           elevation: 0,
-          ...(isWeb ? { height: 84 } : {}),
+          height: Platform.OS === "android" ? 68 : isWeb ? 84 : 80,
+          paddingBottom: Platform.OS === "android" ? 10 : 0,
         },
         tabBarLabelStyle: {
           fontFamily: "Inter_500Medium",
           fontSize: 11,
-          marginBottom: Platform.OS === "android" ? 4 : 0,
+          marginTop: 2,
         },
         tabBarBackground: () =>
           isIOS ? (
@@ -76,11 +118,16 @@ function ClassicTabLayout() {
         name="index"
         options={{
           title: "Início",
-          tabBarIcon: ({ color }) =>
+          tabBarIcon: ({ color, focused }) =>
             isIOS ? (
-              <SymbolView name="house" tintColor={color} size={24} />
+              <SymbolView name={focused ? "house.fill" : "house"} tintColor={color} size={24} />
             ) : (
-              <Ionicons name="home-outline" size={23} color={color} />
+              <TabIcon focused={focused} activeColor={colors.primary}>
+                {focused
+                  ? <HomeIconFilled color={colors.primary} size={22} />
+                  : <HomeIcon color={color} size={22} />
+                }
+              </TabIcon>
             ),
         }}
       />
@@ -88,11 +135,13 @@ function ClassicTabLayout() {
         name="treinos"
         options={{
           title: "Treino",
-          tabBarIcon: ({ color }) =>
+          tabBarIcon: ({ color, focused }) =>
             isIOS ? (
-              <SymbolView name="dumbbell" tintColor={color} size={24} />
+              <SymbolView name={focused ? "dumbbell.fill" : "dumbbell"} tintColor={color} size={24} />
             ) : (
-              <Ionicons name="barbell-outline" size={23} color={color} />
+              <TabIcon focused={focused} activeColor={colors.primary}>
+                <DumbbellIcon color={focused ? colors.primary : color} size={28} />
+              </TabIcon>
             ),
         }}
       />
@@ -100,11 +149,16 @@ function ClassicTabLayout() {
         name="agenda"
         options={{
           title: "Agenda",
-          tabBarIcon: ({ color }) =>
+          tabBarIcon: ({ color, focused }) =>
             isIOS ? (
-              <SymbolView name="calendar" tintColor={color} size={24} />
+              <SymbolView name={focused ? "calendar.fill" : "calendar"} tintColor={color} size={24} />
             ) : (
-              <Ionicons name="calendar-outline" size={23} color={color} />
+              <TabIcon focused={focused} activeColor={colors.primary}>
+                {focused
+                  ? <CalendarIconFilled color={colors.primary} size={22} />
+                  : <CalendarIcon color={color} size={22} />
+                }
+              </TabIcon>
             ),
         }}
       />
@@ -112,11 +166,16 @@ function ClassicTabLayout() {
         name="perfil"
         options={{
           title: "Perfil",
-          tabBarIcon: ({ color }) =>
+          tabBarIcon: ({ color, focused }) =>
             isIOS ? (
-              <SymbolView name="person" tintColor={color} size={24} />
+              <SymbolView name={focused ? "person.fill" : "person"} tintColor={color} size={24} />
             ) : (
-              <Ionicons name="person-outline" size={23} color={color} />
+              <TabIcon focused={focused} activeColor={colors.primary}>
+                {focused
+                  ? <ProfileIconFilled color={colors.primary} size={22} />
+                  : <ProfileIcon color={color} size={22} />
+                }
+              </TabIcon>
             ),
         }}
       />
